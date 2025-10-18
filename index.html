@@ -1,0 +1,22 @@
+# ===== HÌNH HỌC KHÔNG GIAN 3D =====
+
+import numpy as np
+import matplotlib.pyplot as plt
+from mpl_toolkits.mplot3d import Axes3D
+
+# Tạo dữ liệu hình cầu
+phi, theta = np.mgrid[0:np.pi:50j, 0:2*np.pi:50j]
+x = np.sin(phi) * np.cos(theta)
+y = np.sin(phi) * np.sin(theta)
+z = np.cos(phi)
+
+# Vẽ hình cầu 3D
+fig = plt.figure()
+ax = fig.add_subplot(111, projection='3d')
+ax.plot_surface(x, y, z, color='lightblue', edgecolor='gray', alpha=0.7)
+
+# Cài đặt tiêu đề và tỷ lệ
+ax.set_title("Hình cầu 3D")
+ax.set_box_aspect([1, 1, 1])  # Giữ tỉ lệ hình cầu thật
+
+plt.show()
